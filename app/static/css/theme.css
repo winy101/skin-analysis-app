@@ -1,0 +1,134 @@
+/* ==========================================================
+   MINIMALIST AI SKIN UI - GLOBAL THEME
+   ========================================================== */
+
+:root {
+    --bg-main: #FFFFFF;
+    --bg-subtle: #FAFAFA;
+    --border-color: #E5E7EB;
+    --text-primary: #111827;
+    --text-secondary: #6B7280;
+    --accent-black: #000000;
+    --badge-bg: #F3F4F6;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Typography --- */
+h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    color: var(--text-primary);
+    letter-spacing: -0.02em;
+}
+
+.text-muted-custom {
+    color: var(--text-secondary);
+}
+
+/* --- Navigation Header --- */
+.figma-navbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--border-color);
+    padding: 1rem 0;
+}
+
+.figma-navbar .navbar-brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    color: var(--text-primary) !important;
+}
+
+.figma-navbar .nav-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 0.5rem 0.8rem;
+    transition: color 0.2s ease;
+}
+
+.figma-navbar .nav-link:hover,
+.figma-navbar .nav-link.active {
+    color: var(--text-primary) !important;
+}
+
+/* --- Cards & Containers --- */
+.figma-card {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.figma-card:hover {
+    border-color: #D1D5DB;
+}
+
+/* --- Buttons --- */
+.btn-figma-primary {
+    background-color: var(--accent-black);
+    color: #FFFFFF;
+    border: 1px solid var(--accent-black);
+    border-radius: 8px;
+    padding: 0.6rem 1.4rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-figma-primary:hover {
+    background-color: #1F2937;
+    color: #FFFFFF;
+}
+
+.btn-figma-outline {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.6rem 1.4rem;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.btn-figma-outline:hover {
+    background-color: var(--bg-subtle);
+    border-color: #D1D5DB;
+}
+
+/* --- Badges & Tags --- */
+.badge-tag {
+    background-color: var(--badge-bg);
+    color: var(--text-secondary);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    border-radius: 6px;
+    display: inline-block;
+}
+
+/* --- Form Control Overrides --- */
+.figma-input {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 0.65rem 0.9rem;
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    transition: border-color 0.2s ease;
+}
+
+.figma-input:focus {
+    border-color: var(--accent-black);
+    outline: none;
+    box-shadow: none;
+}

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product['name'] }} — W.AI SKIN</title>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Enable installation on mobile & desktop                   -->
+    <!-- ============================================================ -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="W.AI SKIN">
+    <meta name="application-name" content="W.AI SKIN">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-subtle: #f4f4f5;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Layout Containers */
+        .main-container {
+            padding: 40px 0 60px 0;
+        }
+
+        /* Product Cards & Containers */
+        .product-card { 
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 32px;
+            height: 100%;
+        }
+
+        .image-wrapper {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 380px;
+        }
+
+        .product-image { 
+            max-width: 100%; 
+            max-height: 320px; 
+            object-fit: contain; 
+        }
+
+        .product-brand-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-sub);
+            margin-bottom: 6px;
+        }
+
+        .product-title {
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .price-tag {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+        }
+
+        /* Custom Badges */
+        .tag-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Detail Information Sections */
+        .info-block {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-top: 16px;
+        }
+
+        .info-block-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .info-block-content {
+            font-size: 0.92rem;
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* Similar Cards */
+        .similar-card { 
+            background: #ffffff;
+            border: 1px solid var(--border-light); 
+            border-radius: 16px; 
+            padding: 20px; 
+            text-align: center; 
+            transition: all 0.2s ease; 
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .similar-card:hover { 
+            border-color: var(--text-main);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04); 
+            transform: translateY(-2px); 
+        }
+
+        .similar-card img { 
+            max-width: 100%; 
+            height: 120px; 
+            object-fit: contain; 
+            border-radius: 10px; 
+            background: var(--bg-subtle); 
+            padding: 10px;
+            margin-bottom: 12px;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--accent-black);
+            color: #ffffff;
+            border: 1px solid var(--accent-black);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-primary-custom:hover {
+            background: #27272a;
+            color: #ffffff;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-card-action {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+            width: 100%;
+        }
+
+        .btn-card-action:hover {
+            background: var(--accent-black);
+            color: #ffffff;
+            border-color: var(--accent-black);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+                <span class="fw-bold text-dark ms-1 tracking-tight">W.AI SKIN</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                {% if current_user %}
+                <a href="{{ url_for('user.history') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">Profile</a>
+                {% if current_user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-container">
+        
+        <!-- Back Link -->
+        <div class="mb-4">
+            <a href="{{ url_for('main.index') }}" class="btn-outline-custom">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </a>
+        </div>
+
+        <!-- Product Overview Row -->
+        <div class="row g-4">
+            
+            <!-- Left: Product Image -->
+            <div class="col-md-5">
+                <div class="image-wrapper">
+                    <img src="{{ url_for('product.image', image_name=product['image_name']) }}" 
+                         alt="{{ product['name'] }}"
+                         class="product-image"
+                         onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f8f9fa%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 font-family=%22Arial%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23a1a1aa%22%3ENo Image Available%3C/text%3E%3C/svg%3E'">
+                </div>
+            </div>
+
+            <!-- Right: Product Specifications -->
+            <div class="col-md-7">
+                <div class="product-card">
+                    <div class="product-brand-title">{{ product['brand'] }}</div>
+                    <h1 class="product-title">{{ product['name'] }}</h1>
+                    
+                    <!-- Badges Row -->
+                    <div class="d-flex flex-wrap gap-2 mb-4">
+                        <span class="tag-badge">
+                            <i class="fa-solid fa-droplet text-secondary"></i> {{ product['skin_type'] }}
+                        </span>
+                        <span class="tag-badge">
+                            <i class="fa-solid fa-shield-halved text-secondary"></i> {{ product['condition_treated'] or 'General Care' }}
+                        </span>
+                        {% if product['rating'] %}
+                        <span class="tag-badge">
+                            <i class="fa-solid fa-star text-dark"></i> {{ product['rating'] }} / 5.0
+                        </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Price -->
+                    <div class="mb-4">
+                        <div class="text-secondary small fw-semibold uppercase mb-1">Price</div>
+                        <div class="price-tag">TZS {{ "{:,.0f}".format(product['price']) }}</div>
+                    </div>
+
+                    <!-- Information Blocks -->
+                    {% if product['description'] %}
+                    <div class="info-block">
+                        <div class="info-block-title">
+                            <i class="fa-regular fa-file-lines"></i> Description
+                        </div>
+                        <p class="info-block-content">{{ product['description'] }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if product['usage_instructions'] %}
+                    <div class="info-block">
+                        <div class="info-block-title">
+                            <i class="fa-solid fa-pump-soap"></i> How to Use
+                        </div>
+                        <p class="info-block-content">{{ product['usage_instructions'] }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if product['ingredients'] %}
+                    <div class="info-block">
+                        <div class="info-block-title">
+                            <i class="fa-solid fa-vial"></i> Key Ingredients
+                        </div>
+                        <p class="info-block-content">{{ product['ingredients'] }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- Action Button -->
+                    <div class="mt-4 pt-2">
+                        <a href="{{ url_for('main.index') }}" class="btn-primary-custom">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Your Skin
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Similar Products Section -->
+        {% if similar %}
+        <div class="mt-5">
+            <div class="d-flex align-items-center gap-2 mb-4">
+                <i class="fa-solid fa-rotate fs-5 text-secondary"></i>
+                <h4 class="fw-bold mb-0 tracking-tight">Similar Products</h4>
+            </div>
+
+            <div class="row g-3">
+                {% for item in similar %}
+                <div class="col-lg-3 col-md-4 col-sm-6">
+                    <div class="similar-card">
+                        <div>
+                            <img src="{{ url_for('product.image', image_name=item['image_name']) }}" 
+                                 alt="{{ item['name'] }}"
+                                 onerror="this.style.display='none'">
+                            <h6 class="fw-bold text-dark mb-1 fs-6">{{ item['name'] }}</h6>
+                            <p class="text-secondary small mb-2">{{ item['brand'] }}</p>
+                        </div>
+                        <div>
+                            <div class="fw-bold text-dark mb-3">TZS {{ "{:,.0f}".format(item['price']) }}</div>
+                            <a href="{{ url_for('product.detail', product_id=item['product_id']) }}" class="btn-card-action">
+                                View Details
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">W.AI SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Register Service Worker for offline / install capability -->
+    <!-- ============================================================ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js')
+                .then(reg => console.log('✅ Service Worker registered successfully'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

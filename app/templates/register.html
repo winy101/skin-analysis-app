@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account — W-AI SKIN</title>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Enable installation on mobile & desktop                   -->
+    <!-- ============================================================ -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="W.AI SKIN">
+    <meta name="application-name" content="W.AI SKIN">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favicon.png') }}">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome for Eye & UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Editorial & Modern UI Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Theme -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}">
+
+    <style>
+        :root {
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', -apple-system, sans-serif;
+            --bg-canvas: #0b0c10;
+            --card-bg: rgba(255, 255, 255, 0.93);
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --accent-black: #09090b;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f7f6f2;
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 2.5rem 0;
+            position: relative;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Glow Blobs in Background */
+        .ambient-blob {
+            position: absolute;
+            width: 550px;
+            height: 550px;
+            border-radius: 50%;
+            filter: blur(95px);
+            opacity: 0.45;
+            z-index: 0;
+            pointer-events: none;
+            animation: floatGlow 12s infinite alternate ease-in-out;
+        }
+
+        .blob-1 {
+            top: -10%;
+            left: -10%;
+            background: radial-gradient(circle, #e2d9cc 0%, #c4b5a0 100%);
+        }
+
+        .blob-2 {
+            bottom: -15%;
+            right: -10%;
+            background: radial-gradient(circle, #dbe4ee 0%, #a8c0d6 100%);
+            animation-delay: -6s;
+        }
+
+        @keyframes floatGlow {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.1); }
+        }
+
+        /* Glassmorphism Outer Card */
+        .register-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            padding: 1.25rem;
+        }
+
+        .register-glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 28px;
+            box-shadow: 
+                0 30px 60px -12px rgba(0, 0, 0, 0.08),
+                0 18px 36px -18px rgba(0, 0, 0, 0.05),
+                inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            padding: 2.8rem 2.2rem 2.2rem 2.2rem;
+        }
+
+        /* Logo Badge Header */
+        .logo-container {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            padding: 0.85rem 1.6rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0,0,0,0.02);
+            border: 1px solid #f0efeb;
+            transition: transform 0.25s ease;
+        }
+
+        .logo-badge:hover {
+            transform: translateY(-2px);
+        }
+
+        .app-logo {
+            height: 95px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            filter: brightness(0.92) contrast(1.1);
+        }
+
+        /* Headings */
+        .title-header {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            color: var(--accent-black);
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+
+        .subtitle-header {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* Sleek Modern Form Inputs */
+        .input-group-custom {
+            position: relative;
+            margin-bottom: 1.15rem;
+        }
+
+        .form-label-custom {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            color: #4b5563;
+            margin-bottom: 0.4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .input-field {
+            width: 100%;
+            font-family: var(--font-sans);
+            font-size: 0.93rem;
+            font-weight: 500;
+            color: var(--accent-black);
+            background-color: #ffffff;
+            border: 1.5px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.8rem 1rem;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: #9ca3af;
+            font-weight: 400;
+        }
+
+        .input-field:focus {
+            border-color: var(--accent-black);
+            box-shadow: 0 0 0 4px rgba(9, 9, 11, 0.06);
+            background-color: #ffffff;
+        }
+
+        /* Password Eye Toggle */
+        .eye-toggle-btn {
+            position: absolute;
+            right: 10px;
+            top: 34px;
+            background: transparent;
+            border: none;
+            color: #9ca3af;
+            font-size: 1rem;
+            padding: 6px 10px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .eye-toggle-btn:hover {
+            color: var(--accent-black);
+            background-color: #f3f4f6;
+        }
+
+        .field-hint {
+            font-size: 0.72rem;
+            color: #9ca3af;
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: normal;
+        }
+
+        /* Glossy Dark CTA Button */
+        .btn-submit-luxury {
+            width: 100%;
+            background: #09090b;
+            color: #ffffff;
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 0.95rem;
+            margin-top: 0.4rem;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 10px 20px -5px rgba(9, 9, 11, 0.25);
+        }
+
+        .btn-submit-luxury:hover {
+            background: #27272a;
+            transform: translateY(-1px);
+            box-shadow: 0 14px 24px -4px rgba(9, 9, 11, 0.35);
+        }
+
+        /* Admin Notice Box */
+        .admin-notice-badge {
+            background: rgba(243, 244, 246, 0.8);
+            border: 1px solid #e5e7eb;
+            border-radius: 14px;
+            padding: 0.75rem 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.8rem;
+            color: #4b5563;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .admin-notice-badge i {
+            color: var(--accent-black);
+            font-size: 0.95rem;
+        }
+
+        /* Footer Links */
+        .card-footer-links {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        .link-highlight {
+            color: var(--accent-black);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+            transition: opacity 0.2s ease;
+        }
+
+        .link-highlight:hover {
+            opacity: 0.7;
+            color: var(--accent-black);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 0.6rem;
+            color: #6b7280;
+            font-size: 0.82rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .back-link:hover {
+            color: var(--accent-black);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient Glowing Blobs -->
+    <div class="ambient-blob blob-1"></div>
+    <div class="ambient-blob blob-2"></div>
+
+    <div class="register-wrapper">
+        <div class="register-glass-card">
+            
+            <!-- Floating Logo Showcase Badge -->
+            <div class="logo-container">
+                <a href="{{ url_for('main.index') }}" class="logo-badge">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="W-AI SKIN Logo" class="app-logo">
+                </a>
+            </div>
+
+            <!-- Header Titles -->
+            <div class="text-center mb-4">
+                <h1 class="title-header">Create Account</h1>
+                <p class="subtitle-header">Join AI Skin Analysis for personalized skincare</p>
+            </div>
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="mb-3">
+                    {% for category, message in messages %}
+                    <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show py-2 px-3 small border-0 bg-light text-center rounded-3 mb-2" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close btn-close-sm" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% endwith %}
+
+            <!-- Registration Form -->
+            <form method="POST" action="{{ url_for('auth.register') }}">
+                
+                <!-- Username Input -->
+                <div class="input-group-custom">
+                    <label for="username" class="form-label-custom">
+                        <span>Username *</span>
+                        <span class="field-hint">Min. 3 chars</span>
+                    </label>
+                    <input type="text" id="username" name="username" class="input-field" placeholder="Choose a username" required minlength="3" autocomplete="username">
+                </div>
+
+                <!-- Email Input -->
+                <div class="input-group-custom">
+                    <label for="email" class="form-label-custom">Email *</label>
+                    <input type="email" id="email" name="email" class="input-field" placeholder="Enter your email address" required autocomplete="email">
+                </div>
+
+                <!-- Password Input -->
+                <div class="input-group-custom">
+                    <label for="password" class="form-label-custom">
+                        <span>Password *</span>
+                        <span class="field-hint">Min. 6 chars</span>
+                    </label>
+                    <input type="password" id="password" name="password" class="input-field pe-5" placeholder="Create a strong password" required minlength="6" autocomplete="new-password">
+                    <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('password', 'toggleIcon1')" title="Show/Hide password">
+                        <i class="fa-regular fa-eye" id="toggleIcon1"></i>
+                    </button>
+                </div>
+
+                <!-- Confirm Password Input -->
+                <div class="input-group-custom">
+                    <label for="confirm_password" class="form-label-custom">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="input-field pe-5" placeholder="Re-enter your password" required autocomplete="new-password">
+                    <button type="button" class="eye-toggle-btn" onclick="togglePasswordVisibility('confirm_password', 'toggleIcon2')" title="Show/Hide password">
+                        <i class="fa-regular fa-eye" id="toggleIcon2"></i>
+                    </button>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit-luxury">
+                    <i class="fas fa-user-plus me-2"></i> Create Account
+                </button>
+
+                <!-- Footer Links -->
+                <div class="card-footer-links">
+                    <p class="mb-1">
+                        Already have an account? 
+                        <a href="{{ url_for('auth.login') }}" class="link-highlight ms-1">Log in here</a>
+                    </p>
+                    <a href="{{ url_for('main.index') }}" class="back-link">← Back to Home</a>
+                </div>
+
+            </form>
+
+            <!-- Admin Notice Callout -->
+            <div class="admin-notice-badge">
+                <i class="fas fa-shield-halved"></i>
+                <span>The first user to register automatically becomes the system <strong>admin</strong>.</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Interactive Password Toggles -->
+    <script>
+        function togglePasswordVisibility(inputId, iconId) {
+            const passwordInput = document.getElementById(inputId);
+            const toggleIcon = document.getElementById(iconId);
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.classList.remove('fa-eye');
+                toggleIcon.classList.add('fa-eye-slash');
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.classList.remove('fa-eye-slash');
+                toggleIcon.classList.add('fa-eye');
+            }
+        }
+    </script>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Register Service Worker for offline / install capability -->
+    <!-- ============================================================ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js')
+                .then(reg => console.log('✅ Service Worker registered successfully'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product — W.AI SKIN</title>
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-subtle: #f4f4f5;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Layout Containers */
+        .main-container {
+            padding: 40px 0 60px 0;
+        }
+
+        .badge-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* Form Card */
+        .form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .form-label-custom {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-control, .form-select {
+            background-color: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 12px;
+            padding: 10px 16px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background-color: #ffffff;
+            border-color: var(--accent-black);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.05);
+            color: var(--text-main);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-sub);
+            font-weight: 400;
+        }
+
+        /* Image Preview Container */
+        .preview-container {
+            border: 2px dashed var(--border-light);
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            background: var(--bg-subtle);
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .preview-container:hover {
+            border-color: var(--text-main);
+            background: #ffffff;
+        }
+
+        .preview-container .placeholder {
+            color: var(--text-sub);
+        }
+
+        .preview-container .placeholder i {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 10px;
+            color: var(--text-main);
+        }
+
+        #imagePreview {
+            max-width: 180px;
+            max-height: 180px;
+            border-radius: 12px;
+            display: none;
+            border: 1px solid var(--border-light);
+            object-fit: contain;
+            padding: 8px;
+            background: #ffffff;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--accent-black);
+            color: #ffffff;
+            border: 1px solid var(--accent-black);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: #27272a;
+            color: #ffffff;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+                <span class="fw-bold text-dark ms-1 tracking-tight">W.AI SKIN</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                {% if current_user %}
+                <a href="{{ url_for('user.history') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">Profile</a>
+                {% if current_user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom active"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-container">
+        
+        <!-- Header Controls -->
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 pb-3 mb-4 border-bottom border-light">
+            <div>
+                <div class="badge-sub">
+                    <i class="fa-solid fa-sliders"></i> ADMIN CONTROL PANEL
+                </div>
+                <h1 class="page-title">Add New Product</h1>
+            </div>
+            <a href="/admin/products" class="btn-outline-custom">
+                <i class="fa-solid fa-arrow-left"></i> Back to Inventory
+            </a>
+        </div>
+
+        <!-- Form Card -->
+        <div class="form-card">
+            <form method="POST" action="/admin/products/add" enctype="multipart/form-data">
+                <div class="row g-4">
+                    
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Product ID *</label>
+                        <input type="text" name="product_id" class="form-control" required placeholder="e.g., P12345">
+                        <small class="text-secondary fs-7 mt-1 d-block">Unique system identifier code</small>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Product Name *</label>
+                        <input type="text" name="name" class="form-control" required placeholder="e.g., Hydrating Facial Cleanser">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Brand *</label>
+                        <input type="text" name="brand" class="form-control" required placeholder="e.g., CeraVe">
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label-custom">Price (TZS) *</label>
+                        <input type="number" name="price" class="form-control" required placeholder="e.g., 45000">
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label-custom">Skin Type *</label>
+                        <select name="skin_type" class="form-select" required>
+                            <option value="Oily">Oily</option>
+                            <option value="Dry">Dry</option>
+                            <option value="All">All (Universal)</option>
+                            <option value="Acne-prone">Acne-prone</option>
+                            <option value="Combination">Combination</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label-custom">Condition Treated</label>
+                        <select name="condition_treated" class="form-select">
+                            <option value="General">General</option>
+                            <option value="Acne">Acne</option>
+                            <option value="Pigmentation">Pigmentation</option>
+                            <option value="Wrinkles">Wrinkles</option>
+                            <option value="Dryness">Dryness</option>
+                            <option value="Redness">Redness</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4">
+                        <label class="form-label-custom">Rating (0 - 5.0)</label>
+                        <input type="number" name="rating" class="form-control" step="0.1" value="4.0" min="0" max="5">
+                    </div>
+                    
+                    <!-- Product Image Upload Dropzone -->
+                    <div class="col-12">
+                        <label class="form-label-custom">Product Image</label>
+                        <div class="preview-container" id="previewContainer" onclick="document.getElementById('imageInput').click()">
+                            <div class="placeholder" id="placeholder">
+                                <i class="fa-solid fa-cloud-arrow-up"></i>
+                                <span class="fw-bold d-block text-dark">Click to upload product image</span>
+                                <small class="text-secondary d-block mt-1">PNG, JPG, JPEG, WEBP (Max 5MB)</small>
+                            </div>
+                            <img id="imagePreview" alt="Product Preview">
+                        </div>
+                        
+                        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-3 p-3 bg-light rounded-3 border border-light">
+                            <div class="d-flex align-items-center gap-2">
+                                <button type="button" class="btn-outline-custom py-1 px-3 fs-7" onclick="document.getElementById('imageInput').click()">
+                                    <i class="fa-solid fa-upload"></i> Choose File
+                                </button>
+                                <input type="file" id="imageInput" name="product_image" accept="image/*" style="display:none" onchange="previewImage(this)">
+                                <small class="text-secondary ms-2">Filename: <span id="imageNameDisplay" class="fw-semibold text-dark">product_id.jpg</span></small>
+                            </div>
+                            <input type="hidden" name="image_name" id="imageName">
+                        </div>
+                    </div>
+                    
+                    <!-- Action Buttons -->
+                    <div class="col-12 mt-4 pt-3 border-top border-light d-flex gap-3">
+                        <button type="submit" class="btn-primary-custom">
+                            <i class="fa-solid fa-floppy-disk"></i> Save Product
+                        </button>
+                        <a href="/admin/products" class="btn-outline-custom">Cancel</a>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">W.AI SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Image Preview Script -->
+    <script>
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            const placeholder = document.getElementById('placeholder');
+            const productId = document.querySelector('input[name="product_id"]');
+            const imageNameDisplay = document.getElementById('imageNameDisplay');
+            
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    placeholder.style.display = 'none';
+                };
+                reader.readAsDataURL(input.files[0]);
+                
+                const ext = input.files[0].name.split('.').pop();
+                const baseName = productId.value || 'product_id';
+                imageNameDisplay.textContent = `${baseName}.${ext}`;
+                document.getElementById('imageName').value = `${baseName}.${ext}`;
+            }
+        }
+        
+        document.querySelector('input[name="product_id"]').addEventListener('input', function() {
+            const imageNameDisplay = document.getElementById('imageNameDisplay');
+            const currentImage = document.getElementById('imageInput').files[0];
+            if (currentImage) {
+                const ext = currentImage.name.split('.').pop();
+                imageNameDisplay.textContent = `${this.value || 'product_id'}.${ext}`;
+                document.getElementById('imageName').value = `${this.value || 'product_id'}.${ext}`;
+            } else {
+                imageNameDisplay.textContent = `${this.value || 'product_id'}.jpg`;
+            }
+        });
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

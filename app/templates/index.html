@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W.AI SKIN</title>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Enable installation on mobile & desktop                   -->
+    <!-- ============================================================ -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="W.AI SKIN">
+    <meta name="application-name" content="W.AI SKIN">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-dashed: #d4d4d8;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --text-muted: #a1a1aa;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 60px 0;
+        }
+
+        .badge-how {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 6px 14px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin-bottom: 16px;
+        }
+
+        .hero-subtitle {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 36px;
+            max-width: 480px;
+        }
+
+        /* Step List */
+        .step-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .step-num {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            padding: 4px 8px;
+            border-radius: 6px;
+            line-height: 1;
+        }
+
+        .step-text {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            font-weight: 500;
+            line-height: 1.4;
+        }
+
+        /* Upload Container */
+        .upload-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        /* Drop Zone */
+        .drop-zone {
+            border: 2px dashed var(--border-dashed);
+            border-radius: 16px;
+            padding: 56px 24px;
+            background: #ffffff;
+            text-align: center;
+            transition: all 0.25s ease;
+            cursor: pointer;
+        }
+
+        .drop-zone:hover, .drop-zone.dragover {
+            border-color: var(--text-main);
+            background: var(--bg-subtle);
+        }
+
+        .upload-icon-wrapper {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .drop-title {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .drop-sub {
+            color: var(--text-sub);
+            font-size: 0.85rem;
+        }
+
+        /* Buttons */
+        .btn-upload-primary {
+            background: var(--accent-black);
+            color: #ffffff;
+            border: 1px solid var(--accent-black);
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-upload-primary:hover {
+            background: #27272a;
+            color: #ffffff;
+        }
+
+        .btn-upload-primary:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .btn-take-photo {
+            background: transparent;
+            color: var(--text-sub);
+            border: 1px solid transparent;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-take-photo:hover {
+            color: var(--text-main);
+            background: var(--bg-subtle);
+        }
+
+        /* Camera Viewport */
+        #cameraPreview {
+            display: none;
+            background: #000000;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-top: 20px;
+            position: relative;
+        }
+
+        #cameraPreview video { 
+            width: 100%; 
+            max-height: 380px; 
+            object-fit: cover;
+            display: block;
+        }
+
+        .camera-overlay {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .btn-capture {
+            background: #ffffff;
+            color: #000000;
+            padding: 10px 28px;
+            border-radius: 100px;
+            border: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-close-camera {
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 6px 14px;
+            border-radius: 8px;
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 10;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        #capturedContainer {
+            display: none;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .preview-wrapper {
+            position: relative;
+            display: inline-block;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            background: var(--bg-subtle);
+        }
+
+        #capturedImage { 
+            max-width: 100%; 
+            max-height: 340px; 
+            display: block;
+        }
+
+        .captured-actions { 
+            display: flex; 
+            gap: 12px; 
+            justify-content: center; 
+            margin-top: 18px; 
+            flex-wrap: wrap; 
+        }
+
+        /* Error Box & Guidelines */
+        .error-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 14px;
+            padding: 20px;
+            margin-top: 20px;
+            text-align: left;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+        }
+
+        .error-card-title {
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 8px;
+        }
+
+        .guideline-list { 
+            list-style: none; 
+            padding: 0; 
+            margin: 0; 
+            display: grid;
+            gap: 8px;
+        }
+
+        .guideline-item { 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem; 
+            color: var(--text-sub);
+            background: var(--bg-subtle);
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+        }
+
+        .guideline-item i {
+            color: var(--text-main);
+            font-size: 0.85rem;
+            width: 18px;
+            text-align: center;
+        }
+
+        .reference-section { 
+            margin-top: 14px; 
+            padding: 12px; 
+            background: var(--bg-subtle); 
+            border-radius: 8px; 
+            border: 1px solid var(--border-light);
+            text-align: center; 
+        }
+
+        .reference-section img { 
+            max-width: 110px; 
+            border-radius: 6px; 
+            border: 1px solid var(--border-light); 
+        }
+
+        .reference-section .ref-caption { 
+            font-size: 0.75rem; 
+            color: var(--text-sub); 
+            margin-top: 6px; 
+            font-weight: 500;
+        }
+
+        /* Metrics & Skin Types Section */
+        .metrics-section {
+            border-top: 1px solid var(--border-light);
+            padding-top: 40px;
+            margin-top: 20px;
+        }
+
+        .skin-types-header {
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .skin-tag {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 100px;
+            display: inline-block;
+        }
+
+        .stat-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 500;
+        }
+
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        @media (max-width: 991px) {
+            .hero-title { font-size: 2.3rem; }
+            .hero-section { padding: 40px 0; }
+            .upload-card { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('main.index') }}" class="nav-link-custom active">Analyse Products</a>
+                {% if current_user %}
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">Profile</a>
+                {% if current_user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% else %}
+                <a href="{{ url_for('auth.login') }}" class="nav-link-custom">Login</a>
+                <a href="{{ url_for('auth.register') }}" class="btn btn-dark btn-sm rounded-pill px-3 fw-semibold ms-2">Register</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container hero-section">
+        <div class="row g-5 align-items-center">
+            
+            <!-- Left Information Column -->
+            <div class="col-lg-5">
+                <div class="badge-how">
+                    <i class="fa-solid fa-sparkles"></i> HOW IT WORKS
+                </div>
+                <h1 class="hero-title">Know your skin.<br>Treat it right.</h1>
+                <p class="hero-subtitle">Upload a selfie and let our AI identify your skin type, detect conditions, and recommend the right products — in seconds.</p>
+
+                <div class="d-flex flex-column gap-3">
+                    <div class="step-item">
+                        <span class="step-num">01</span>
+                        <span class="step-text">Upload or take a clear selfie in natural light</span>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-num">02</span>
+                        <span class="step-text">Our AI analyses your skin type and condition</span>
+                    </div>
+                    <div class="step-item">
+                        <span class="step-num">03</span>
+                        <span class="step-text">Receive personalised product recommendations</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Upload Box Column -->
+            <div class="col-lg-7">
+                <div class="upload-card">
+                    
+                    <!-- Drag and Drop Target -->
+                    <div class="drop-zone" id="dropZone">
+                        <div class="upload-icon-wrapper">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i>
+                        </div>
+                        <h4 class="drop-title">Drop your photo here</h4>
+                        <p class="drop-sub mb-0">PNG, JPG or HEIC — up to 20 MB</p>
+                    </div>
+
+                    <!-- Action Control Buttons -->
+                    <div class="d-flex justify-content-end align-items-center gap-2 mt-4">
+                        <button onclick="openCamera()" class="btn-take-photo" id="cameraBtn">
+                            <i class="fa-solid fa-camera"></i> Take Photo
+                        </button>
+
+                        <input type="file" id="fileInput" style="display:none" accept="image/*" onchange="uploadFile(this)">
+                        
+                        <button onclick="document.getElementById('fileInput').click()" class="btn-upload-primary" id="uploadBtn">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i> Upload Photo
+                        </button>
+                    </div>
+
+                    <!-- Live Camera Feed Window -->
+                    <div id="cameraPreview">
+                        <button onclick="closeCamera()" class="btn-close-camera">
+                            <i class="fa-solid fa-xmark me-1"></i> Close
+                        </button>
+                        <video id="video" autoplay playsinline muted></video>
+                        <div class="camera-overlay">
+                            <button onclick="capturePhoto()" class="btn-capture">
+                                <i class="fa-solid fa-circle"></i> Capture Photo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Photo Preview Frame -->
+                    <div id="capturedContainer">
+                        <div class="preview-wrapper">
+                            <img id="capturedImage" alt="Captured Selfie Preview">
+                        </div>
+                        <div class="captured-actions">
+                            <button onclick="confirmCapture()" class="btn-upload-primary" id="confirmBtn">
+                                <i class="fa-solid fa-check"></i> Analyze Photo
+                            </button>
+                            <button onclick="retakePhoto()" class="btn-take-photo">
+                                <i class="fa-solid fa-rotate-left"></i> Retake / Choose Another
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Error Alert & Guidelines -->
+                    {% if error %}
+                    <div class="error-card">
+                        <div class="error-card-title">
+                            <i class="fa-solid fa-circle-exclamation text-danger"></i>
+                            <span>{{ error }}</span>
+                        </div>
+                        
+                        {% if show_guidelines %}
+                        <ul class="guideline-list">
+                            <li class="guideline-item">
+                                <i class="fa-solid fa-sun"></i>
+                                <span>Take a selfie in good lighting (natural light is best)</span>
+                            </li>
+                            <li class="guideline-item">
+                                <i class="fa-solid fa-spray-can"></i>
+                                <span>Face should be clean (no makeup or products)</span>
+                            </li>
+                            <li class="guideline-item">
+                                <i class="fa-solid fa-mobile-screen"></i>
+                                <span>Hold the camera at eye level</span>
+                            </li>
+                            <li class="guideline-item">
+                                <i class="fa-solid fa-circle-half-stroke"></i>
+                                <span>Avoid harsh shadows or flash</span>
+                            </li>
+                            <li class="guideline-item">
+                                <i class="fa-solid fa-user-check"></i>
+                                <span>Make sure your full face is visible</span>
+                            </li>
+                        </ul>
+                        {% endif %}
+
+                        {% if reference_image %}
+                        <div class="reference-section">
+                            <img src="{{ reference_image }}" alt="Reference Image Standard">
+                            <p class="ref-caption"><i class="fa-solid fa-circle-info me-1"></i> Ideal photo example</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Privacy Footnote -->
+                    <div class="text-center mt-4">
+                        <small class="text-secondary opacity-75 d-inline-flex align-items-center gap-2">
+                            <i class="fa-solid fa-lock"></i> 
+                            Your photo is processed securely and never stored without consent.
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Metrics & Skin Types Section -->
+        <div class="metrics-section">
+            <div class="row g-4 align-items-center">
+                
+                <!-- Skin Types Pills -->
+                <div class="col-lg-6">
+                    <div class="skin-types-header">DETECTS SKIN TYPES</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <span class="skin-tag">Oily</span>
+                        <span class="skin-tag">Dry</span>
+                        <span class="skin-tag">Acne-prone</span>
+                        <span class="skin-tag">Combination</span>
+                        <span class="skin-tag">Sensitive</span>
+                        <span class="skin-tag">Healthy</span>
+                    </div>
+                </div>
+
+                <!-- Stats Counters -->
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-4">
+                            <div class="stat-card">
+                                <div class="stat-value">94%</div>
+                                <div class="stat-label">Accuracy</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-card">
+                                <div class="stat-value">&lt; 3s</div>
+                                <div class="stat-label">Analysis time</div>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="stat-card">
+                                <div class="stat-value">200+</div>
+                                <div class="stat-label">Products Indexed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">WAW SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Register Service Worker for offline / install capability -->
+    <!-- ============================================================ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js')
+                .then(reg => console.log('✅ Service Worker registered successfully'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+
+    <!-- JavaScript Handlers (Unchanged) -->
+    <script>
+        let stream = null;
+        let capturedBlob = null;
+        let capturedFileName = null;
+        let isAnalyzing = false;
+
+        const cameraBtn = document.getElementById('cameraBtn');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const confirmBtn = document.getElementById('confirmBtn');
+        const dropZone = document.getElementById('dropZone');
+
+        function previewFile(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select a valid image file (JPEG, PNG, HEIC).');
+                return;
+            }
+            if (file.size > 20 * 1024 * 1024) {
+                alert('File size exceeds limits. Please select an image under 20MB.');
+                return;
+            }
+
+            capturedBlob = file;
+            capturedFileName = file.name || ('upload_' + Date.now() + '.jpg');
+
+            const objectUrl = URL.createObjectURL(file);
+            document.getElementById('capturedImage').src = objectUrl;
+            document.getElementById('capturedContainer').style.display = 'block';
+
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            document.getElementById('cameraPreview').style.display = 'none';
+            cameraBtn.style.display = 'inline-flex';
+            cameraBtn.disabled = false;
+            confirmBtn.disabled = false;
+        }
+
+        function openCamera() {
+            const preview = document.getElementById('cameraPreview');
+            const video = document.getElementById('video');
+            
+            if (isAnalyzing) return;
+            
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                alert('Camera interface unavailable in this browser. Please use the Upload button.');
+                return;
+            }
+            
+            if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+                alert('Camera access requires HTTPS connection or localhost execution.');
+                return;
+            }
+            
+            cameraBtn.disabled = true;
+            cameraBtn.innerHTML = '<span class="spinner me-1"></span> Loading...';
+            
+            const constraints = {
+                video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } },
+                audio: false
+            };
+            
+            navigator.mediaDevices.getUserMedia(constraints)
+                .then(function(mediaStream) {
+                    stream = mediaStream;
+                    video.srcObject = stream;
+                    video.play();
+                    preview.style.display = 'block';
+                    document.getElementById('capturedContainer').style.display = 'none';
+                    cameraBtn.style.display = 'none';
+                    cameraBtn.disabled = false;
+                    cameraBtn.innerHTML = '<i class="fa-solid fa-camera"></i> Take Photo';
+                })
+                .catch(function(err) {
+                    console.error('Camera Access Error:', err);
+                    alert('Could not start camera feed. Please use the Upload button.');
+                    cameraBtn.disabled = false;
+                    cameraBtn.innerHTML = '<i class="fa-solid fa-camera"></i> Take Photo';
+                });
+        }
+
+        function closeCamera() {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+                stream = null;
+            }
+            document.getElementById('cameraPreview').style.display = 'none';
+            cameraBtn.style.display = 'inline-flex';
+            cameraBtn.disabled = false;
+        }
+
+        function capturePhoto() {
+            const video = document.getElementById('video');
+            const canvas = document.createElement('canvas');
+            canvas.width = video.videoWidth || 640;
+            canvas.height = video.videoHeight || 480;
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            canvas.toBlob(function(blob) {
+                const capturedFile = new File([blob], 'camera_capture_' + Date.now() + '.jpg', { type: 'image/jpeg' });
+                previewFile(capturedFile);
+            }, 'image/jpeg', 0.9);
+        }
+
+        function uploadFile(input) {
+            if (!input.files || input.files.length === 0) return;
+            if (isAnalyzing) return;
+            
+            previewFile(input.files[0]);
+            input.value = '';
+        }
+
+        function retakePhoto() {
+            document.getElementById('capturedContainer').style.display = 'none';
+            capturedBlob = null;
+            capturedFileName = null;
+            confirmBtn.disabled = true;
+        }
+
+        function confirmCapture() {
+            if (!capturedBlob) {
+                alert('No photo captured or selected.');
+                return;
+            }
+            
+            if (isAnalyzing) return;
+            isAnalyzing = true;
+            
+            const formData = new FormData();
+            formData.append('file', capturedBlob, capturedFileName);
+            
+            confirmBtn.disabled = true;
+            confirmBtn.innerHTML = '<span class="spinner me-1"></span> Analyzing...';
+            
+            fetch('/analyze', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.text())
+            .then(html => {
+                document.open();
+                document.write(html);
+                document.close();
+            })
+            .catch(err => {
+                alert('Error uploading image: ' + err.message);
+                confirmBtn.disabled = false;
+                confirmBtn.innerHTML = '<i class="fa-solid fa-check"></i> Analyze Photo';
+                isAnalyzing = false;
+            });
+        }
+
+        if (dropZone) {
+            dropZone.addEventListener('dragover', function(e) {
+                e.preventDefault();
+                this.classList.add('dragover');
+            });
+            dropZone.addEventListener('dragleave', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+            });
+            dropZone.addEventListener('drop', function(e) {
+                e.preventDefault();
+                this.classList.remove('dragover');
+                if (e.dataTransfer.files.length > 0) {
+                    previewFile(e.dataTransfer.files[0]);
+                }
+            });
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'c' || e.key === 'C') {
+                if (!document.getElementById('cameraPreview').style.display || 
+                    document.getElementById('cameraPreview').style.display === 'none') {
+                    openCamera();
+                }
+            }
+            if (e.key === 'Escape') {
+                closeCamera();
+            }
+            if (e.key === 'Enter' && document.getElementById('cameraPreview').style.display === 'block') {
+                capturePhoto();
+            }
+        });
+
+        confirmBtn.disabled = true;
+    </script>
+
+</body>
+</html>

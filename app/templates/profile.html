@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile — W.AI SKIN</title>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Enable installation on mobile & desktop                   -->
+    <!-- ============================================================ -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="W.AI SKIN">
+    <meta name="application-name" content="W.AI SKIN">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-subtle: #f4f4f5;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 48px 0 60px 0;
+        }
+
+        .badge-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* Profile Cards */
+        .profile-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .avatar-wrapper {
+            width: 72px;
+            height: 72px;
+            border-radius: 20px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--text-main);
+        }
+
+        .role-badge {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Stat Boxes */
+        .stat-card {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 24px 20px;
+            text-align: center;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.02em;
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        /* Buttons */
+        .btn-primary-custom {
+            background: var(--accent-black);
+            color: #ffffff;
+            border: 1px solid var(--accent-black);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: #27272a;
+            color: #ffffff;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        /* Recent History Item */
+        .history-item {
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 16px 0;
+        }
+
+        .history-item:last-child {
+            border-bottom: none;
+        }
+
+        .skin-tag {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 3px 10px;
+            border-radius: 100px;
+        }
+
+        .badge-confidence {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 2px 8px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Empty State */
+        .empty-state {
+            padding: 32px 16px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+                <span class="fw-bold text-dark ms-1 tracking-tight">W.AI SKIN</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('main.index') }}" class="nav-link-custom">Analyse Products</a>
+                {% if user %}
+                <a href="{{ url_for('user.history') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom active">Profile</a>
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                {% if user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-container">
+        
+        <!-- Page Header -->
+        <div class="pb-3 mb-4 border-bottom border-light">
+            <div class="badge-sub">
+                <i class="fa-regular fa-user"></i> USER ACCOUNT
+            </div>
+            <h1 class="page-title">My Profile</h1>
+            <p class="text-secondary mb-0 mt-1">Welcome back, {{ user['username'] }}</p>
+        </div>
+
+        <div class="row g-4">
+            
+            <!-- Left Profile Card -->
+            <div class="col-lg-4">
+                <div class="profile-card">
+                    <div class="text-center">
+                        <div class="avatar-wrapper mx-auto mb-3">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        <h4 class="fw-bold text-dark mb-1">{{ user['username'] }}</h4>
+                        <p class="text-secondary small mb-3">{{ user['email'] }}</p>
+                        
+                        <div class="mb-3">
+                            <span class="role-badge">
+                                {{ 'Admin' if user['is_admin'] == 1 else 'Member' }}
+                            </span>
+                        </div>
+                        
+                        <div class="text-secondary small d-flex align-items-center justify-content-center gap-2">
+                            <i class="fa-regular fa-calendar"></i>
+                            <span>Joined {{ user['created_at'][:10] if user['created_at'] else 'N/A' }}</span>
+                        </div>
+                    </div>
+
+                    <hr class="my-4" style="border-color: var(--border-light);">
+
+                    <div class="d-flex flex-column gap-2">
+                        <a href="{{ url_for('main.index') }}" class="btn-primary-custom justify-content-center">
+                            <i class="fa-solid fa-camera"></i> New Analysis
+                        </a>
+                        <a href="{{ url_for('user.history') }}" class="btn-outline-custom justify-content-center">
+                            <i class="fa-solid fa-clock-rotate-left"></i> View History
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column (Stats & Recent History) -->
+            <div class="col-lg-8">
+                
+                <!-- Stat Cards Row -->
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-value">{{ total_analyses }}</div>
+                            <div class="stat-label">Total Analyses</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-value">{{ most_common['count'] if most_common else 0 }}</div>
+                            <div class="stat-label">Top Skin Type</div>
+                            <span class="skin-tag mt-1">{{ most_common['skin_type'] if most_common else 'N/A' }}</span>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card">
+                            <div class="stat-value"><i class="fa-solid fa-chart-line text-secondary" style="font-size: 1.5rem;"></i></div>
+                            <div class="stat-label">Avg Confidence</div>
+                            <span class="badge-confidence mt-1">~75%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent History Section -->
+                <div class="profile-card mt-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3 pb-2 border-bottom border-light">
+                        <h5 class="fw-bold m-0 fs-6 text-uppercase tracking-wider text-secondary">
+                            <i class="fa-solid fa-list-check me-2"></i>Recent Analyses
+                        </h5>
+                        {% if history %}
+                        <a href="{{ url_for('user.history') }}" class="text-dark small fw-semibold text-decoration-none">
+                            View All <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+
+                    {% if history %}
+                    <div class="history-list">
+                        {% for entry in history[:5] %}
+                        <div class="history-item d-flex justify-content-between align-items-center flex-wrap gap-2">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="fw-semibold text-dark">{{ entry['skin_type'] }}</span>
+                                <span class="badge-confidence">{{ entry['skin_confidence'] }}%</span>
+                                <span class="text-secondary small ms-1">{{ entry['condition_detected'] }}</span>
+                            </div>
+                            <div>
+                                <span class="text-secondary small"><i class="fa-regular fa-clock me-1"></i>{{ entry['created_at'][:10] }}</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <!-- Minimal Empty State -->
+                    <div class="empty-state">
+                        <p class="text-secondary mb-3">No skin analysis records found yet.</p>
+                        <a href="{{ url_for('main.index') }}" class="btn-primary-custom">
+                            <i class="fa-solid fa-arrow-up-from-bracket"></i> Analyze Now
+                        </a>
+                    </div>
+                    {% endif %}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">W.AI SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Register Service Worker for offline / install capability -->
+    <!-- ============================================================ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js')
+                .then(reg => console.log('✅ Service Worker registered successfully'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+</body>
+</html>

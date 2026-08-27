@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Results — W.AI SKIN</title>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Enable installation on mobile & desktop                   -->
+    <!-- ============================================================ -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="W.AI SKIN">
+    <meta name="application-name" content="W.AI SKIN">
+    <meta name="theme-color" content="#000000">
+
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-subtle: #f4f4f5;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Layout Containers */
+        .main-container {
+            padding: 48px 0 60px 0;
+        }
+
+        .badge-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        /* Cards & Framework */
+        .result-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            margin-bottom: 24px;
+        }
+
+        .uploaded-image-wrapper {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 12px;
+            display: inline-block;
+            width: 100%;
+            text-align: center;
+        }
+
+        .uploaded-image {
+            max-height: 320px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Badges & Tags */
+        .skin-badge {
+            background: var(--accent-black);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 5px 14px;
+            border-radius: 100px;
+            display: inline-block;
+        }
+
+        .badge-confidence {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .badge-secondary-tag {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* Grade Badges (Reused for Confidence) */
+        .grade-badge {
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .grade-green { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+        .grade-yellow { background: #fefce8; color: #854d0e; border: 1px solid #fef08a; }
+        .grade-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+        .grade-red { background: #fef2f2; color: #991b1b; border: 1px solid #fecaca; }
+
+        /* Confidence Progress Bars */
+        .confidence-item {
+            margin-bottom: 12px;
+        }
+
+        .confidence-item .label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .confidence-item .bar-bg {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 100px;
+            height: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-item .bar-fill {
+            height: 100%;
+            border-radius: 100px;
+            background: var(--accent-black);
+            transition: width 0.8s ease;
+        }
+
+        /* Product Cards */
+        .product-card {
+            background: #ffffff;
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.2s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .product-card:hover {
+            border-color: var(--text-main);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+            transform: translateY(-2px);
+        }
+
+        .product-card img {
+            max-width: 100%;
+            height: 160px;
+            object-fit: contain;
+            border-radius: 10px;
+            background: var(--bg-subtle);
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .product-title {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .product-brand {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        /* Alternative Section Container */
+        .alternative-section {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--text-main);
+            border-radius: 16px;
+            padding: 24px;
+        }
+
+        /* Routine Section Boxes */
+        .routine-box {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            padding: 20px;
+            height: 100%;
+        }
+
+        .routine-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-main);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .routine-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .routine-list li {
+            font-size: 0.88rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .routine-list li i {
+            color: var(--text-main);
+            margin-top: 3px;
+        }
+
+        /* Custom Buttons */
+        .btn-primary-custom {
+            background: var(--accent-black);
+            color: #ffffff;
+            border: 1px solid var(--accent-black);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary-custom:hover {
+            background: #27272a;
+            color: #ffffff;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-card-action {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.82rem;
+            padding: 8px 14px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+
+        .btn-card-action:hover {
+            background: var(--accent-black);
+            color: #ffffff;
+            border-color: var(--accent-black);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+                <span class="fw-bold text-dark ms-1 tracking-tight">W.AI SKIN</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('main.index') }}" class="nav-link-custom">Analyse Products</a>
+                {% if current_user %}
+                <a href="{{ url_for('user.history') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">Profile</a>
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                {% if current_user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-container">
+        
+        <!-- Header Controls -->
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 pb-3 mb-4 border-bottom border-light">
+            <div>
+                <div class="badge-sub">
+                    <i class="fa-solid fa-square-poll-vertical"></i> DIAGNOSTIC REPORT
+                </div>
+                <h1 class="page-title">Analysis Results</h1>
+            </div>
+            <a href="{{ url_for('main.index') }}" class="btn-outline-custom">
+                <i class="fa-solid fa-camera"></i> New Analysis
+            </a>
+        </div>
+
+        <!-- Two-column: Uploaded Image + Report -->
+        <div class="row g-4">
+            
+            <!-- LEFT: Uploaded Image -->
+            <div class="col-lg-5">
+                <div class="result-card text-center h-100">
+                    <h6 class="fw-bold text-secondary text-uppercase tracking-wider fs-7 mb-3">
+                        <i class="fa-solid fa-image me-1"></i> Uploaded Photo
+                    </h6>
+                    <div class="uploaded-image-wrapper">
+                        <img src="{{ url_for('static', filename='uploads/' + results.filename) }}" 
+                             alt="Uploaded Image"
+                             class="uploaded-image"
+                             onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23f8f9fa%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%22150%22 y=%22150%22 font-family=%22Arial%22 font-size=%2216%22 text-anchor=%22middle%22 fill=%22%23a1a1aa%22%3ENo Image Available%3C/text%3E%3C/svg%3E'">
+                    </div>
+                    <p class="mt-3 text-secondary small mb-0 font-monospace">{{ results.filename }}</p>
+                </div>
+            </div>
+
+            <!-- RIGHT: Skin Health Report (UPDATED with Safe Logic) -->
+            <div class="col-lg-7">
+                <div class="result-card h-100">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <i class="fa-solid fa-clipboard-check me-2"></i>Skin Health Summary
+                    </h5>
+                    <hr class="my-3" style="border-color: var(--border-light);">
+
+                    <!-- 1. ANALYSIS CONFIDENCE (Replaces Severity Grade) -->
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="fw-semibold text-secondary small">Analysis Confidence</span>
+                        {% if results.profile_certainty == 'High' or results.profile_certainty == 'Moderate' %}
+                            <span class="grade-badge grade-green">
+                                <i class="fa-regular fa-circle-check me-1"></i> {{ results.profile_certainty }}
+                            </span>
+                        {% else %}
+                            <span class="grade-badge grade-orange">
+                                <i class="fa-regular fa-circle-question me-1"></i> {{ results.profile_certainty }}
+                            </span>
+                        {% endif %}
+                    </div>
+
+                    <!-- 2. LOW CONFIDENCE WARNING (Only shows if Low) -->
+                    {% if results.profile_certainty == 'Low' %}
+                    <div class="alert alert-warning border-0 rounded-4 mb-3" role="alert">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-triangle-exclamation fs-4"></i>
+                            <div>
+                                <strong>Photo Quality Issue</strong>
+                                <p class="small mb-0">{{ results.profile_message }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- 3. SKIN PROFILE (Safe Label - Main Result) -->
+                    <div class="mb-4">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="fw-semibold text-secondary small">Skin Profile</span>
+                            <span class="badge-confidence">
+                                <i class="fa-regular fa-circle-check"></i>
+                                {{ results.profile_certainty }} confidence
+                            </span>
+                        </div>
+                        <div class="p-3 bg-light rounded-3 border border-light">
+                            <div class="d-flex align-items-center gap-2 flex-wrap">
+                                <span class="skin-badge fs-6">{{ results.skin_profile }}</span>
+                                {% if results.profile_certainty == 'Low' %}
+                                    <span class="badge bg-warning bg-opacity-10 text-dark border border-warning">⚠️ Retake recommended</span>
+                                {% endif %}
+                            </div>
+                            <p class="text-secondary small mt-2 mb-0">
+                                <i class="fa-regular fa-message me-1"></i> {{ results.profile_message }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- 4. PRIMARY TENDENCY (Raw Model Output - Secondary Info) -->
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <span class="fw-semibold text-secondary small">Primary Tendency (Model)</span>
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="badge-secondary-tag">{{ results.skin_type }}</span>
+                            <span class="badge-confidence">{{ results.skin_confidence }}%</span>
+                        </div>
+                    </div>
+
+                    <!-- 5. CONFIDENCE BREAKDOWN (Bar Charts - Unchanged) -->
+                    <div class="mb-4">
+                        <div class="fw-semibold text-secondary small mb-2">Confidence Breakdown</div>
+                        <div class="p-3 bg-light rounded-3 border border-light">
+                            {% if results.all_predictions %}
+                                {% for skin_type, percent in results.all_predictions.items() %}
+                                <div class="confidence-item">
+                                    <div class="label">
+                                        <span>{{ skin_type|capitalize }}</span>
+                                        <span>{{ "%.2f"|format(percent) }}%</span>
+                                    </div>
+                                    <div class="bar-bg">
+                                        <div class="bar-fill" style="width: {{ percent }}%;"></div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-secondary small mb-0">No confidence metric data returned.</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- 6. SECOND BEST (Unchanged) -->
+                    {% if results.second_best %}
+                    <div class="p-3 bg-light border border-light rounded-3 mb-3">
+                        <div class="d-flex align-items-center justify-content-between mb-1">
+                            <span class="fw-bold small text-dark"><i class="fa-solid fa-rotate me-1"></i> Secondary Match</span>
+                            <div class="d-flex gap-2">
+                                <span class="badge-secondary-tag">{{ results.second_best }}</span>
+                                <span class="badge-confidence">{{ results.second_best_confidence }}%</span>
+                            </div>
+                        </div>
+                        <p class="text-secondary small mb-0 mt-1">Your skin also exhibits characteristics of <strong>{{ results.second_best }}</strong>. Tailored alternatives are listed below.</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- 7. CONDITION & SUB-TYPE (Unchanged) -->
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <div class="p-2 border border-light rounded-3 bg-light text-center">
+                                <small class="text-secondary d-block">Primary Condition</small>
+                                <span class="fw-bold text-dark small">{{ results.condition }}</span>
+                                <small class="text-secondary">({{ results.condition_confidence }}%)</small>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="p-2 border border-light rounded-3 bg-light text-center">
+                                <small class="text-secondary d-block">Acne Sub-type</small>
+                                <span class="fw-bold text-dark small">{{ results.acne_type }}</span>
+                                <small class="text-secondary">({{ results.acne_confidence }}%)</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. DISCLAIMER (Unchanged) -->
+                    <div class="text-center mt-3 pt-2 border-top border-light">
+                        <small class="text-secondary d-inline-flex align-items-center gap-1 opacity-75">
+                            <i class="fa-solid fa-shield-halved"></i>
+                            For cosmetic reference only. Not intended as clinical medical advice.
+                        </small>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- PRIMARY RECOMMENDATIONS -->
+        <div class="mt-4">
+            <div class="result-card">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div>
+                        <h4 class="fw-bold text-dark m-0">Recommended Products</h4>
+                        <p class="text-secondary small mb-0">Curated specifically for <strong>{{ results.skin_type }}</strong> skin</p>
+                    </div>
+                    <span class="badge-sub mb-0"><i class="fa-solid fa-bag-shopping"></i> CURATED</span>
+                </div>
+
+                <div class="row g-3">
+                    {% for product in results.primary_recommendations %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <div>
+                                <img src="{{ url_for('product.image', image_name=product.image_name) }}" 
+                                     alt="{{ product.name }}"
+                                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23f8f9fa%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2212%22 text-anchor=%22middle%22 fill=%22%23a1a1aa%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+                                <h6 class="product-title">{{ product.name }}</h6>
+                                <p class="product-brand">{{ product.brand }}</p>
+                            </div>
+                            <div>
+                                <div class="product-price">TZS {{ "{:,.0f}".format(product.price) }}</div>
+                                {% if product.rating %}
+                                <div class="small text-secondary mb-2">
+                                    <i class="fa-solid fa-star text-dark me-1"></i>{{ product.rating }} / 5.0
+                                </div>
+                                {% endif %}
+                                <a href="{{ url_for('product.detail', product_id=product.product_id) }}" class="btn-card-action w-100">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 py-4 text-center">
+                        <p class="text-secondary mb-0">No primary product matches found in index.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- ALTERNATIVE RECOMMENDATIONS -->
+        {% if results.second_best and results.alternative_recommendations %}
+        <div class="mt-4">
+            <div class="alternative-section">
+                <div class="mb-3">
+                    <h5 class="fw-bold text-dark m-0"><i class="fa-solid fa-sliders me-2"></i>Alternative Recommendations</h5>
+                    <p class="text-secondary small mb-0">Alternative products for <strong>{{ results.second_best|capitalize }}</strong> ({{ results.second_best_confidence }}% confidence match):</p>
+                </div>
+                <div class="row g-3">
+                    {% for product in results.alternative_recommendations %}
+                    <div class="col-md-4 col-sm-6">
+                        <div class="product-card">
+                            <div>
+                                <img src="{{ url_for('product.image', image_name=product.image_name) }}" 
+                                     alt="{{ product.name }}"
+                                     onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22100%22 height=%22100%22%3E%3Crect fill=%22%23f8f9fa%22 width=%22100%22 height=%22100%22/%3E%3Ctext x=%2250%22 y=%2250%22 font-family=%22Arial%22 font-size=%2212%22 text-anchor=%22middle%22 fill=%22%23a1a1aa%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+                                <h6 class="product-title">{{ product.name }}</h6>
+                                <p class="product-brand">{{ product.brand }}</p>
+                            </div>
+                            <div>
+                                <div class="product-price">TZS {{ "{:,.0f}".format(product.price) }}</div>
+                                {% if product.rating %}
+                                <div class="small text-secondary mb-2">
+                                    <i class="fa-solid fa-star text-dark me-1"></i>{{ product.rating }} / 5.0
+                                </div>
+                                {% endif %}
+                                <a href="{{ url_for('product.detail', product_id=product.product_id) }}" class="btn-card-action w-100">
+                                    View Details
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="col-12 py-3 text-center">
+                        <p class="text-secondary small mb-0">No alternative recommendations available.</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- SKINCARE ROUTINE -->
+        <div class="mt-4">
+            <div class="result-card">
+                <h4 class="fw-bold text-dark mb-1">Skincare Routine</h4>
+                <p class="text-secondary small mb-4">Recommended daily regimen for <strong>{{ results.skin_type }}</strong></p>
+                
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="routine-box">
+                            <div class="routine-title">
+                                <i class="fa-regular fa-sun text-dark fs-5"></i> Morning Routine
+                            </div>
+                            <ul class="routine-list">
+                                {% for step in results.routine.morning %}
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>{{ step }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="routine-box">
+                            <div class="routine-title">
+                                <i class="fa-regular fa-moon text-dark fs-5"></i> Evening Routine
+                            </div>
+                            <ul class="routine-list">
+                                {% for step in results.routine.evening %}
+                                <li>
+                                    <i class="fa-solid fa-check"></i>
+                                    <span>{{ step }}</span>
+                                </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SKINCARE & WEATHER TIPS -->
+        <div class="row g-4 mt-1">
+            
+            <div class="col-md-6">
+                <div class="result-card h-100">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <i class="fa-regular fa-lightbulb me-2"></i>General Skincare Tips
+                    </h5>
+                    <ul class="routine-list">
+                        {% for tip in results.tips %}
+                        <li>
+                            <i class="fa-solid fa-circle-dot text-secondary" style="font-size: 0.6rem; margin-top: 6px;"></i>
+                            <span>{{ tip }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="result-card h-100">
+                    <h5 class="fw-bold text-dark mb-3">
+                        <i class="fa-solid fa-cloud-sun me-2"></i>Weather-Based Advice
+                    </h5>
+                    <ul class="routine-list">
+                        {% for tip in results.weather_tips %}
+                        <li>
+                            <i class="fa-solid fa-circle-dot text-secondary" style="font-size: 0.6rem; margin-top: 6px;"></i>
+                            <span>{{ tip }}</span>
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">W.AI SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <!-- ============================================================ -->
+    <!-- PWA: Register Service Worker for offline / install capability -->
+    <!-- ============================================================ -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/static/sw.js')
+                .then(reg => console.log('✅ Service Worker registered successfully'))
+                .catch(err => console.log('❌ Service Worker registration failed:', err));
+        }
+    </script>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

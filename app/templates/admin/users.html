@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users — W.AI SKIN</title>
+    <!-- Bootstrap 5 & Font Awesome 6 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Clean Minimalist Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-page: #ffffff;
+            --bg-card: #ffffff;
+            --bg-subtle: #f8f9fa;
+            --border-light: #e4e4e7;
+            --border-subtle: #f4f4f5;
+            --text-main: #09090b;
+            --text-sub: #71717a;
+            --accent-black: #000000;
+        }
+
+        * { 
+            box-sizing: border-box; 
+            margin: 0;
+            padding: 0;
+        }
+
+        body { 
+            background-color: var(--bg-page);
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navigation */
+        .navbar-custom {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-light);
+            padding: 16px 0;
+        }
+
+        .brand-logo {
+            height: 32px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .nav-link-custom {
+            color: var(--text-sub);
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .nav-link-custom:hover, .nav-link-custom.active {
+            color: var(--text-main);
+        }
+
+        /* Admin Sub-navigation Bar */
+        .admin-subnav {
+            display: flex;
+            gap: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            padding: 6px;
+            border-radius: 14px;
+            margin-bottom: 32px;
+            overflow-x: auto;
+        }
+
+        .admin-subnav-item {
+            color: var(--text-sub);
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 8px 18px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .admin-subnav-item:hover {
+            color: var(--text-main);
+            background: rgba(0,0,0,0.03);
+        }
+
+        .admin-subnav-item.active {
+            background: #ffffff;
+            color: var(--text-main);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border-light);
+        }
+
+        /* Layout Containers */
+        .main-container {
+            padding: 40px 0 60px 0;
+        }
+
+        .badge-sub {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .count-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            padding: 6px 14px;
+            border-radius: 100px;
+        }
+
+        /* Flash Alerts */
+        .alert-custom {
+            border-radius: 12px;
+            border: 1px solid var(--border-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 12px 18px;
+        }
+
+        /* Table Container & Custom Table */
+        .table-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+        }
+
+        .table-custom {
+            width: 100%;
+            margin-bottom: 0;
+            vertical-align: middle;
+        }
+
+        .table-custom th {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-sub);
+            border-bottom: 1px solid var(--border-light);
+            padding: 14px 16px;
+            background: transparent;
+        }
+
+        .table-custom td {
+            padding: 16px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            border-bottom: 1px solid var(--border-subtle);
+            font-weight: 500;
+        }
+
+        .table-custom tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table-custom tbody tr:hover {
+            background-color: var(--bg-subtle);
+        }
+
+        /* Role Badges */
+        .badge-role-admin {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--accent-black);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .badge-role-user {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-light);
+            color: var(--text-sub);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .badge-self {
+            background: #e4e4e7;
+            color: #18181b;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 6px;
+            text-transform: uppercase;
+        }
+
+        /* Buttons & Actions */
+        .btn-outline-custom {
+            background: transparent;
+            color: var(--text-main);
+            border: 1px solid var(--border-light);
+            padding: 10px 18px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-outline-custom:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-action-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid var(--border-light);
+            background: #ffffff;
+            color: var(--text-main);
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn-action-sm:hover {
+            background: var(--bg-subtle);
+            color: var(--text-main);
+            border-color: var(--text-main);
+        }
+
+        .btn-action-danger {
+            color: #dc2626;
+            border-color: #fca5a5;
+            background: #ffffff;
+        }
+
+        .btn-action-danger:hover {
+            background: #fef2f2;
+            color: #dc2626;
+            border-color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+                <img src="{{ url_for('static', filename='logo.png') }}" alt="W.AI SKIN Logo" class="brand-logo" onerror="this.onerror=null; this.src='logo.png';">
+                <span class="fw-bold text-dark ms-1 tracking-tight">W.AI SKIN</span>
+            </a>
+            <div class="ms-auto d-flex align-items-center gap-4">
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                {% if current_user %}
+                <a href="{{ url_for('user.history') }}" class="nav-link-custom">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link-custom">Profile</a>
+                {% if current_user['is_admin'] == 1 %}
+                <a href="{{ url_for('admin.dashboard') }}" class="nav-link-custom active"><i class="fa-solid fa-sliders me-1"></i> Admin</a>
+                {% endif %}
+                <a href="{{ url_for('auth.logout') }}" class="btn btn-outline-dark btn-sm rounded-pill px-3 ms-2">Log Out</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <div class="container main-container">
+        
+        <!-- Header Controls -->
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-3 pb-3 mb-4 border-bottom border-light">
+            <div>
+                <div class="badge-sub">
+                    <i class="fa-solid fa-sliders"></i> ADMIN CONTROL PANEL
+                </div>
+                <h1 class="page-title">Manage Users</h1>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+                <span class="count-badge">
+                    <i class="fa-solid fa-users me-1 text-secondary"></i> Total: {{ users|length }} users
+                </span>
+                <a href="{{ url_for('main.index') }}" class="btn-outline-custom">
+                    <i class="fa-solid fa-arrow-left"></i> Back to App
+                </a>
+            </div>
+        </div>
+
+        <!-- Admin Sub-navigation Tabs -->
+        <div class="admin-subnav">
+            <a href="{{ url_for('admin.dashboard') }}" class="admin-subnav-item">
+                <i class="fa-solid fa-chart-pie"></i> Dashboard
+            </a>
+            <a href="{{ url_for('admin.products') }}" class="admin-subnav-item">
+                <i class="fa-solid fa-box"></i> Products
+            </a>
+            <a href="{{ url_for('admin.users') }}" class="admin-subnav-item active">
+                <i class="fa-solid fa-users"></i> Users
+            </a>
+            <a href="{{ url_for('admin.analytics') }}" class="admin-subnav-item">
+                <i class="fa-solid fa-chart-line"></i> Analytics
+            </a>
+        </div>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+        <div class="mb-4">
+            {% for category, message in messages %}
+            <div class="alert alert-{{ category if category != 'message' else 'info' }} alert-dismissible fade show alert-custom" role="alert">
+                <i class="fa-solid fa-circle-info me-2"></i> {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endwith %}
+
+        <!-- User Table Card -->
+        <div class="table-card">
+            <div class="table-responsive">
+                <table class="table table-custom">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Username</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Joined</th>
+                            <th class="text-end">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for user in users %}
+                        <tr>
+                            <td class="text-secondary small fw-semibold">{{ user['id'] }}</td>
+                            <td>
+                                <strong class="text-dark">{{ user['username'] }}</strong>
+                                {% if user['id'] == session['user_id'] %}
+                                <span class="badge-self">You</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-secondary">{{ user['email'] or 'N/A' }}</td>
+                            <td>
+                                {% if user['is_admin'] == 1 %}
+                                <span class="badge-role-admin"><i class="fa-solid fa-shield-halved"></i> Admin</span>
+                                {% else %}
+                                <span class="badge-role-user"><i class="fa-regular fa-user"></i> User</span>
+                                {% endif %}
+                            </td>
+                            <td class="text-secondary small">{{ user['created_at'][:10] if user['created_at'] else 'N/A' }}</td>
+                            <td class="text-end">
+                                {% if user['id'] != session['user_id'] %}
+                                <div class="d-inline-flex gap-2">
+                                    <!-- Toggle Admin -->
+                                    <form method="POST" action="{{ url_for('admin.toggle_admin', user_id=user['id']) }}" style="display:inline;">
+                                        <button type="submit" class="btn-action-sm" 
+                                                onclick="return confirm('{% if user['is_admin'] == 1 %}Remove admin privileges from{% else %}Make admin{% endif %} {{ user['username'] }}?')">
+                                            <i class="fa-solid {% if user['is_admin'] == 1 %}fa-user-minus text-secondary{% else %}fa-user-plus text-secondary{% endif %}"></i>
+                                            {% if user['is_admin'] == 1 %}Remove Admin{% else %}Make Admin{% endif %}
+                                        </button>
+                                    </form>
+                                    <!-- Delete User -->
+                                    <form method="POST" action="{{ url_for('admin.delete_user', user_id=user['id']) }}" style="display:inline;">
+                                        <button type="submit" class="btn-action-sm btn-action-danger" onclick="return confirm('Delete user {{ user['username'] }}? This cannot be undone.')">
+                                            <i class="fa-solid fa-trash-can"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+                                {% else %}
+                                <span class="text-secondary small italic">(Cannot modify yourself)</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-secondary py-5">
+                                <i class="fa-solid fa-user-slash d-block fs-3 mb-2 text-light"></i>
+                                No users found in database
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Table Footer Stats -->
+            <div class="mt-4 pt-3 border-top border-light d-flex justify-content-between align-items-center text-secondary small">
+                <span>Displaying <strong class="text-dark">{{ users|length }}</strong> registered accounts</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Page Footer -->
+    <footer class="mt-auto py-4 text-center text-secondary small border-top border-light bg-white">
+        <div class="container">
+            <p class="mb-0">W.AI SKIN — AI Skin Analysis System &copy; 2026</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

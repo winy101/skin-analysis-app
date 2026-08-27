@@ -1,0 +1,26 @@
+<!-- Minimalist Figma Navbar -->
+<nav class="figma-navbar">
+    <div class="container d-flex align-items-center justify-content-between">
+        <!-- Logo / Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('main.index') }}">
+            <img src="{{ url_for('static', filename='images/logo.png') }}" alt="W-AI SKIN" style="height: 28px;">
+            <span>W-AI SKIN</span>
+        </a>
+
+        <!-- Navigation Links matching Figma -->
+        <div class="d-flex align-items-center gap-3 gap-md-4">
+            <a href="{{ url_for('main.index') }}" class="nav-link">Analyse</a>
+            <a href="{{ url_for('product.search') }}" class="nav-link">Products</a>
+            
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('user.history') }}" class="nav-link">History</a>
+                <a href="{{ url_for('user.profile') }}" class="nav-link">Profile</a>
+                <a href="{{ url_for('product.search') }}" class="nav-link-custom">Catalogue</a>
+                <a href="{{ url_for('auth.logout') }}" class="nav-link text-muted-custom ms-2">Log Out</a>
+            {% else %}
+                <a href="{{ url_for('auth.login') }}" class="nav-link">Log In</a>
+                <a href="{{ url_for('auth.register') }}" class="btn-figma-primary py-1 px-3 fs-6">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
