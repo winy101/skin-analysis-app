@@ -63,9 +63,9 @@ print(" AI models ready")
 # ============================================================
 
 if __name__ == '__main__':
-    print("=" * 60)
-    print(" Starting Flask Web App...")
-    print(" URL: http://localhost:5000")
-    print(" Upload a selfie to analyze your skin!")
-    print("=" * 60)
-    app.run(debug=True, use_reloader=False, host='0.0.0.0', port=5000)
+    app.run(
+        debug=True,
+        use_reloader=False,
+        host='0.0.0.0',
+        port=int(os.environ.get('PORT', 5000))
+    )
